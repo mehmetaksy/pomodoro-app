@@ -39,16 +39,19 @@ create policy "Users can only see own tasks"
   using (auth.uid() = user_id);
 ```
 
-2. Create `src/supabase.js` with your project credentials:
+2. Copy `.env.example` to `.env` and fill in your project credentials
+   (Supabase dashboard → Project Settings → API):
 
-```js
-import { createClient } from '@supabase/supabase-js'
-
-const SUPABASE_URL = 'your-project-url'
-const SUPABASE_ANON_KEY = 'your-anon-key'
-
-export const supabase = createClient(SUPABASE_URL, SUPABASE_ANON_KEY)
+```bash
+cp .env.example .env
 ```
+
+```env
+VITE_SUPABASE_URL=your-project-url
+VITE_SUPABASE_ANON_KEY=your-anon-key
+```
+
+`.env` is git-ignored, so your keys stay out of the repository.
 
 3. Install dependencies and run:
 
